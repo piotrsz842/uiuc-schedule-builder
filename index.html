@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UIUC Schedule Builder</title>
-    <script type="module" crossorigin src="./assets/index-BXOPqwJF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B5dHYsOr.css">
+    <script type="module" crossorigin src="./assets/index-CC_fr9yT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CngPghk7.css">
   </head>
   <body>
     <header class="app-header">
@@ -140,13 +140,10 @@
                 <option value="F">Friday</option>
               </select>
             </label>
-            <div class="field order-field">
-              <label for="schedule-order" title="How results are ordered. You can change it anytime, even after generating.">Show best first by</label>
+            <label class="field" title="How results are ordered. You can change it anytime, even after generating.">
+              <span>Show best first by</span>
               <select id="schedule-order"></select>
-              <label class="checkbox group-lectures" title="Step through schedules with different lectures; pick lab and discussion times above the calendar. Uncheck to see every schedule one by one.">
-                <input id="group-lectures" type="checkbox" /> Group same lectures
-              </label>
-            </div>
+            </label>
             <label class="field skip-restricted-field" title="Leave out sections only some students can register for. You can still check one yourself in Edit sections.">
               <span>Restricted 🔒 sections</span>
               <span class="checkbox"><input id="skip-restricted" type="checkbox" /> Skip them</span>
@@ -159,19 +156,31 @@
             <button id="generate" type="submit">Generate schedules</button>
           </form>
 
-          <div class="schedule-nav" id="schedule-nav" hidden>
-            <button id="previous-schedule" type="button" class="secondary" aria-label="Previous schedule">◀</button>
-            <span id="schedule-position" class="schedule-position"></span>
-            <button id="next-schedule" type="button" class="secondary" aria-label="Next schedule">▶</button>
-            <button id="star-schedule" type="button" class="secondary star-button" aria-pressed="false">☆ Star</button>
-            <button id="crn-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="crn-list">📋 CRNs</button>
-            <button id="grid-toggle" type="button" class="secondary" aria-pressed="false">▦ Grid</button>
-          </div>
-          <div id="crn-list" class="crn-list" hidden></div>
-
+          <!-- Piotr's layout: messages, then the arrows; the calendar; then everything about it below. -->
           <div id="schedule-message" aria-live="polite"></div>
+          <div class="schedule-nav" id="schedule-nav" hidden>
+            <span class="nav-controls">
+              <button id="previous-schedule" type="button" class="secondary" aria-label="Previous schedule">◀</button>
+              <button id="next-schedule" type="button" class="secondary" aria-label="Next schedule">▶</button>
+              <button id="grid-toggle" type="button" class="secondary" aria-pressed="false">▦ Grid</button>
+              <label class="checkbox group-lectures" title="Step through schedules with different lectures; pick lab and discussion times below the calendar. Uncheck to see every schedule one by one.">
+                <input id="group-lectures" type="checkbox" /> Group same lectures
+              </label>
+            </span>
+            <span id="schedule-position" class="schedule-position"></span>
+          </div>
           <div id="calendar"></div>
-          <div id="no-time-sections"></div>
+
+          <div id="schedule-notes"></div>
+          <div class="schedule-tools">
+            <div class="tools-row">
+              <div id="plan-bar" class="plan-bar"></div>
+              <span id="save-plan" class="save-plan" role="group" aria-label="Save this schedule as a backup plan" hidden></span>
+              <button id="crn-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="crn-list" hidden>📋 CRNs</button>
+            </div>
+            <div id="crn-list" class="crn-list" hidden></div>
+          </div>
+          <div id="no-time-sections" class="bottom-notes"></div>
         </section>
       </div>
     </main>
