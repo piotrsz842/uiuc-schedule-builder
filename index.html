@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UIUC Schedule Builder</title>
-    <script type="module" crossorigin src="./assets/index-CC_fr9yT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CngPghk7.css">
+    <script type="module" crossorigin src="./assets/index-ZVPXh5Bx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CPhGvnQH.css">
   </head>
   <body>
     <header class="app-header">
@@ -177,7 +177,17 @@
               <div id="plan-bar" class="plan-bar"></div>
               <span id="save-plan" class="save-plan" role="group" aria-label="Save this schedule as a backup plan" hidden></span>
               <button id="crn-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="crn-list" hidden>📋 CRNs</button>
+              <button id="share-schedule" type="button" class="secondary" title="Copy a link that opens this schedule (only its term and CRNs are in the link)" hidden>🔗 Share</button>
+              <button id="paste-schedule" type="button" class="secondary" aria-expanded="false" aria-controls="paste-box" title="Paste a schedule someone shared: its link (or its CRNs)">📥 Paste</button>
+              <span id="share-result" class="share-result" aria-live="polite"></span>
             </div>
+            <form id="paste-box" class="paste-box" hidden>
+              <label for="paste-input">Paste a shared schedule&#39;s link (or its CRNs):</label>
+              <input id="paste-input" type="text" autocomplete="off" placeholder="https://…?schedule=…" />
+              <button type="submit">Open</button>
+              <button type="button" class="link-button" data-close-paste>Cancel</button>
+              <span id="paste-error" class="paste-error" role="alert"></span>
+            </form>
             <div id="crn-list" class="crn-list" hidden></div>
           </div>
           <div id="no-time-sections" class="bottom-notes"></div>
