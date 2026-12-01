@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UIUC Schedule Builder</title>
-    <script type="module" crossorigin src="./assets/index-DZA6A98k.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Do39IVs2.css">
+    <script type="module" crossorigin src="./assets/index-Bu6I5Szz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXVscgfa.css">
   </head>
   <body>
     <header class="app-header">
@@ -140,10 +140,6 @@
                 <option value="F">Friday</option>
               </select>
             </label>
-            <label class="field" title="How results are ordered. You can change it anytime, even after generating.">
-              <span>Show best first by</span>
-              <select id="schedule-order"></select>
-            </label>
             <label class="field skip-restricted-field" title="Leave out sections only some students can register for. You can still check one yourself in Edit sections.">
               <span>Restricted 🔒 sections</span>
               <span class="checkbox"><input id="skip-restricted" type="checkbox" /> Skip them</span>
@@ -163,6 +159,12 @@
               <button id="previous-schedule" type="button" class="secondary" aria-label="Previous schedule">◀</button>
               <button id="next-schedule" type="button" class="secondary" aria-label="Next schedule">▶</button>
               <button id="grid-toggle" type="button" class="secondary" aria-pressed="false">▦ Grid</button>
+              <span class="order-menus" title="How results are ordered: the first menu decides, the second breaks ties. Changes apply right away.">
+                <label for="schedule-order">Best first:</label>
+                <select id="schedule-order"></select>
+                <label for="schedule-then">then</label>
+                <select id="schedule-then"></select>
+              </span>
               <label class="checkbox group-lectures" title="Step through schedules with different lectures; pick lab and discussion times below the calendar. Uncheck to see every schedule one by one.">
                 <input id="group-lectures" type="checkbox" /> Group same lectures
               </label>
